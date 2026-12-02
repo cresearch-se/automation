@@ -22,10 +22,11 @@ PASSED
 tests/TeamworkDB/test_utilization_monthly.py::test_roster_completeness_monthly Connected to SQL Server database 'ReportDevl' on server 'SQLT1COFIN'
 Connected to SQL Server database 'ReportDevl' on server 'SQLT1COFIN'
 
-  Employees correctly present in monthly SP output (222/222)
+  Employees correctly present in monthly SP output (221/222)
 
-[PASS] All 222 in-scope employee(s) from Workday roster are correctly present in monthly SP output with correct office and title.
-PASSED
+  WRONG TITLE IN MONTHLY REPORT (1):
+    [WRONG TITLE] EmpNo=5483 | Name=Etienne Cayer | Expected_Title=Principal | Actual_SP_Title=Senior Manager | Actual_Group=Manager | Workday_Level=P1 | Workday_JobTitle=Principal
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_roster_completeness_ytd Connected to SQL Server database 'ReportDevl' on server 'SQLT1COFIN'
 
@@ -58,10 +59,15 @@ FAILED
 
 
 ================================== FAILURES ===================================
+______________________ test_roster_completeness_monthly _______________________
+tests\TeamworkDB\test_utilization_monthly.py:1498: in test_roster_completeness_monthly
+    pytest.fail(
+E   Failed: 1 issue(s) found in monthly roster: 0 missing, 0 wrong office, 1 wrong title.
 ________________________ test_roster_completeness_ytd _________________________
 tests\TeamworkDB\test_utilization_monthly.py:1581: in test_roster_completeness_ytd
     pytest.fail(
 E   Failed: 22 issue(s) found in YTD roster: 0 missing, 0 wrong office, 22 wrong title.
 =========================== short test summary info ===========================
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_roster_completeness_monthly
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_roster_completeness_ytd
-================= 1 failed, 2 passed, 66 deselected in 34.05s =================
+================= 2 failed, 1 passed, 66 deselected in 38.41s =================
