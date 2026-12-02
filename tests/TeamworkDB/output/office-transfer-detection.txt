@@ -25,4 +25,4 @@ E   pyodbc.ProgrammingError: ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for S
 =========================== short test summary info ===========================
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_office_transfers_flagged_in_ytd
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_transferred_employees_appear_in_current_office_ytd
-====================== 2 failed, 67 deselected in 23.92s ======================
+====================== 2 failed, 67 deselected in 28.73s ======================
