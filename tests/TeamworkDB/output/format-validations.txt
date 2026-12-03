@@ -147,20 +147,20 @@ tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employe
 [PASS] All Subtotals and grand total verified for 'YTD - CRUK'.
 PASSED
 
-tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[DataScience_Monthly] 
-[PASS] All format validations passed for 'Month - Data Science'.
-[PASS] All Subtotals and grand total verified for 'Month - Data Science'.
-PASSED
+tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[DataScience_Monthly] 	
+  [ZERO TARGET REV] EmpNo=102542 | Name=Lyu, Rachel | Title=DSC Data Analysts | Sheet=Month - Data Science | Target_Hours=120.00 but Target_Rev=0
+  [ZERO TARGET REV] EmpNo=102541 | Name=Sang, Angelica | Title=DSC Data Analysts | Sheet=Month - Data Science | Target_Hours=101.00 but Target_Rev=0
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[AppliedResearch_Monthly] 
 [PASS] All format validations passed for 'Month - Applied Research'.
 [PASS] All Subtotals and grand total verified for 'Month - Applied Research'.
 PASSED
 
-tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[DataScience_YTD] 
-[PASS] All format validations passed for 'YTD - Data Science'.
-[PASS] All Subtotals and grand total verified for 'YTD - Data Science'.
-PASSED
+tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[DataScience_YTD] 	
+  [ZERO TARGET REV] EmpNo=102542 | Name=Lyu, Rachel | Title=DSC Data Analysts | Sheet=YTD - Data Science | Target_Hours=120.00 but Target_Rev=0
+  [ZERO TARGET REV] EmpNo=102541 | Name=Sang, Angelica | Title=DSC Data Analysts | Sheet=YTD - Data Science | Target_Hours=101.00 but Target_Rev=0
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[AppliedResearch_YTD] 
 [PASS] All format validations passed for 'YTD - Applied Research'.
@@ -239,9 +239,19 @@ ___________ test_format_validations_by_location[EU_Utilization_YTD] ___________
 tests\TeamworkDB\test_utilization_monthly.py:820: in test_format_validations_by_location
     pytest.fail(f"{len(errors)} error(s) found")
 E   Failed: 2 error(s) found
+__________ test_format_validations_by_employee[DataScience_Monthly] ___________
+tests\TeamworkDB\test_utilization_monthly.py:954: in test_format_validations_by_employee
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 2 error(s) found
+____________ test_format_validations_by_employee[DataScience_YTD] _____________
+tests\TeamworkDB\test_utilization_monthly.py:954: in test_format_validations_by_employee
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 2 error(s) found
 =========================== short test summary info ===========================
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_location[US_Utilization_Monthly]
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_location[EU_Utilization_Monthly]
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_location[US_Utilization_YTD]
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_location[EU_Utilization_YTD]
-================ 4 failed, 38 passed, 27 deselected in 22.53s =================
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[DataScience_Monthly]
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_format_validations_by_employee[DataScience_YTD]
+================ 6 failed, 36 passed, 27 deselected in 55.89s =================

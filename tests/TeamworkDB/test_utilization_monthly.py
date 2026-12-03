@@ -900,11 +900,26 @@ def test_format_validations_by_employee(comp):
 
     errors = []
 
-    # 1. No blank values in key columns
+    # 1a. No blank values in key columns
     for col in ['Title', 'EmpNo', 'Name'] + NUMERIC_COLS:
         blank_rows = df_data[df_data[col].isna() | (df_data[col].astype(str).str.strip() == '')]
         for _, row in blank_rows.iterrows():
             errors.append(f"[BLANK VALUE] EmpNo={row['EmpNo']} | Name={row['Name']} | {col} is blank")
+
+    # 1b. Flag employees with Target_Hours > 0 but Target_Rev = 0
+    # Catches cases like Rachel Lyu / Angelica Sang in Data Science
+    # where target hours exist but revenue was not populated
+    mismatch_rows = df_data[
+        (df_data['Target_Hours'] > 0) & (df_data['Target_Rev'] == 0)
+    ]
+    for _, row in mismatch_rows.iterrows():
+        errors.append(
+            f"[ZERO TARGET REV] "
+            f"EmpNo={row['EmpNo']} | Name={row['Name']} | "
+            f"Title={row['Title']} | "
+            f"Sheet={comp['sheet_name']} | "
+            f"Target_Hours={row['Target_Hours']:,.2f} but Target_Rev=0"
+        )
 
     # 2. EmpNo is unique
     dup_empnos = df_data[df_data['EmpNo'].duplicated(keep=False)]['EmpNo'].unique()
