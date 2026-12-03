@@ -250,7 +250,7 @@ def parse_output_file(filepath: Path | str) -> dict[str, Any]:
             "[CROSS-SHEET", "[CR MISMATCH]",
             "[ASSOCIATE ROLLUP MISMATCH]", "[ANALYST ROLLUP MISMATCH]",
             "[EMPLOYEE IN MULTIPLE OFFICES]", "[YTD LESS THAN MONTHLY]", "[TRANSFERRED EMPLOYEE MISSING]",
-            "[TRANSFERRED EMPLOYEE WRONG OFFICE]"
+            "[TRANSFERRED EMPLOYEE WRONG OFFICE]", "[ZERO TARGET REV]"
         ]):
             m_type = re.match(r'\[([^\]]+)\]\s*(.*)', line)
             err_type   = m_type.group(1) if m_type else ""

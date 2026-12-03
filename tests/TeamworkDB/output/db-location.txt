@@ -12,12 +12,22 @@ Connected to SQL Server database 'ReportDevl' on server 'SQLT1COFIN'
   UTILIZATION QA — VALUE MISMATCHES
   Report: November 2026 | Sheet: 202611_US | Run: 2026-12-02
 
-  Office | Title   | Column       | Util Report | DB         | Diff       | Diff% 
-  -------+---------+--------------+-------------+------------+------------+-------
-  CRLA   | Officer | Actual_Hours | 285.40      | 416.80     | 131.40     | 46.04%
-  CRSV   | Officer | Actual_Hours | 265.70      | 338.00     | 72.30      | 27.21%
-  CRLA   | Officer | Standard_Rev | 347,317.00  | 506,311.00 | 158,994.00 | 45.78%
-  CRSV   | Officer | Standard_Rev | 344,283.00  | 445,503.00 | 101,220.00 | 29.40%
+  Office | Title     | Column       | Util Report  | DB           | Diff       | Diff% 
+  -------+-----------+--------------+--------------+--------------+------------+-------
+  CRDC   | Manager   | Target_Hours | 3,143.33     | 3,011.40     | 131.93     | 4.20% 
+  CRDC   | Principal | Target_Hours | 1,734.77     | 1,857.20     | 122.43     | 7.06% 
+  CRDC   | Manager   | Target_Rev   | 3,055,026.14 | 2,915,829.00 | 139,197.14 | 4.56% 
+  CRDC   | Principal | Target_Rev   | 1,941,622.27 | 2,070,754.00 | 129,131.73 | 6.65% 
+  CRDC   | Manager   | Actual_Hours | 3,314.80     | 3,103.60     | 211.20     | 6.37% 
+  CRDC   | Principal | Actual_Hours | 1,641.60     | 1,852.80     | 211.20     | 12.87%
+  CRLA   | Officer   | Actual_Hours | 285.40       | 416.80       | 131.40     | 46.04%
+  CRNY   | Officer   | Actual_Hours | 878.00       | 906.40       | 28.40      | 3.23% 
+  CRSV   | Officer   | Actual_Hours | 265.70       | 338.00       | 72.30      | 27.21%
+  CRDC   | Manager   | Standard_Rev | 3,218,173.50 | 2,995,358.00 | 222,815.50 | 6.92% 
+  CRDC   | Principal | Standard_Rev | 1,835,370.50 | 2,058,187.00 | 222,816.50 | 12.14%
+  CRLA   | Officer   | Standard_Rev | 347,317.00   | 506,311.00   | 158,994.00 | 45.78%
+  CRNY   | Officer   | Standard_Rev | 1,168,079.50 | 1,203,580.00 | 35,500.50  | 3.04% 
+  CRSV   | Officer   | Standard_Rev | 344,283.00   | 445,503.00   | 101,220.00 | 29.40%
 FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_europe_monthly 
@@ -33,120 +43,37 @@ Connected to SQL Server database 'ReportDevl' on server 'SQLT1COFIN'
 
   Office | Title     | Column       | Util Report   | DB            | Diff         | Diff% 
   -------+-----------+--------------+---------------+---------------+--------------+-------
-  CRB    | Associate | Target_Hours | 24,058.82     | 28,388.90     | 4,330.08     | 18.00%
-  CRB    | Manager   | Target_Hours | 27,971.65     | 26,039.30     | 1,932.35     | 6.91% 
-  CRB    | Principal | Target_Hours | 18,383.94     | 15,986.20     | 2,397.74     | 13.04%
-  CRCH   | Associate | Target_Hours | 47,351.14     | 52,248.60     | 4,897.46     | 10.34%
-  CRCH   | Manager   | Target_Hours | 40,389.45     | 36,802.60     | 3,586.85     | 8.88% 
-  CRCH   | Principal | Target_Hours | 24,693.94     | 22,439.30     | 2,254.64     | 9.13% 
-  CRDC   | Associate | Target_Hours | 27,472.53     | 29,085.60     | 1,613.06     | 5.87% 
-  CRDC   | Principal | Target_Hours | 20,934.98     | 19,694.50     | 1,240.48     | 5.93% 
-  CRLA   | Associate | Target_Hours | 19,547.81     | 20,490.20     | 942.39       | 4.82% 
-  CRLA   | Principal | Target_Hours | 14,987.56     | 14,153.80     | 833.76       | 5.56% 
-  CRNY   | Associate | Target_Hours | 47,598.88     | 55,442.10     | 7,843.22     | 16.48%
-  CRNY   | Manager   | Target_Hours | 44,061.70     | 38,341.70     | 5,720.00     | 12.98%
-  CRNY   | Principal | Target_Hours | 24,852.82     | 22,729.60     | 2,123.22     | 8.54% 
-  CRSF   | Associate | Target_Hours | 16,599.28     | 18,400.50     | 1,801.22     | 10.85%
-  CRSF   | Principal | Target_Hours | 6,643.03      | 4,920.50      | 1,722.53     | 25.93%
-  CRSV   | Associate | Target_Hours | 8,037.95      | 9,831.80      | 1,793.85     | 22.32%
-  CRSV   | Manager   | Target_Hours | 14,919.32     | 13,125.40     | 1,793.92     | 12.02%
-  CRB    | Associate | Target_Rev   | 17,400,008.30 | 21,123,894.00 | 3,723,885.70 | 21.40%
-  CRB    | Manager   | Target_Rev   | 25,548,606.14 | 24,354,330.00 | 1,194,276.14 | 4.67% 
-  CRB    | Principal | Target_Rev   | 20,447,647.85 | 17,918,038.00 | 2,529,609.85 | 12.37%
-  CRCH   | Associate | Target_Rev   | 33,547,852.77 | 37,957,870.00 | 4,410,017.23 | 13.15%
-  CRCH   | Manager   | Target_Rev   | 37,635,943.71 | 34,990,947.00 | 2,644,996.71 | 7.03% 
-  CRCH   | Principal | Target_Rev   | 27,650,697.45 | 25,272,077.00 | 2,378,620.45 | 8.60% 
-  CRDC   | Associate | Target_Rev   | 19,873,812.95 | 21,261,079.00 | 1,387,266.05 | 6.98% 
-  CRDC   | Principal | Target_Rev   | 23,448,749.12 | 22,140,046.00 | 1,308,703.12 | 5.58% 
-  CRLA   | Associate | Target_Rev   | 14,047,189.90 | 14,857,654.00 | 810,464.10   | 5.77% 
-  CRLA   | Principal | Target_Rev   | 16,842,763.54 | 15,963,118.00 | 879,645.54   | 5.22% 
-  CRNY   | Associate | Target_Rev   | 34,656,628.70 | 41,401,781.00 | 6,745,152.30 | 19.46%
-  CRNY   | Manager   | Target_Rev   | 40,934,317.45 | 36,429,169.00 | 4,505,148.45 | 11.01%
-  CRNY   | Principal | Target_Rev   | 27,682,407.56 | 25,442,404.00 | 2,240,003.56 | 8.09% 
-  CRSF   | Associate | Target_Rev   | 11,719,708.20 | 13,268,740.00 | 1,549,031.80 | 13.22%
-  CRSF   | Principal | Target_Rev   | 7,321,028.78  | 5,503,739.00  | 1,817,289.78 | 24.82%
-  CRSV   | Associate | Target_Rev   | 5,946,336.25  | 7,489,077.00  | 1,542,740.75 | 25.94%
-  CRSV   | Manager   | Target_Rev   | 14,064,949.06 | 12,522,208.00 | 1,542,741.06 | 10.97%
-  CRB    | Associate | Actual_Hours | 20,744.20     | 25,202.20     | 4,458.00     | 21.49%
-  CRB    | Manager   | Actual_Hours | 26,303.81     | 24,095.70     | 2,208.11     | 8.39% 
-  CRB    | Principal | Actual_Hours | 20,032.70     | 17,782.80     | 2,249.90     | 11.23%
-  CRCH   | Associate | Actual_Hours | 40,675.85     | 45,771.50     | 5,095.65     | 12.53%
-  CRCH   | Manager   | Actual_Hours | 42,529.60     | 38,559.20     | 3,970.40     | 9.34% 
-  CRCH   | Principal | Actual_Hours | 24,719.32     | 22,633.70     | 2,085.62     | 8.44% 
-  CRDC   | Associate | Actual_Hours | 24,193.90     | 25,853.50     | 1,659.60     | 6.86% 
-  CRDC   | Principal | Actual_Hours | 21,718.85     | 20,525.70     | 1,193.15     | 5.49% 
-  CRLA   | Associate | Actual_Hours | 17,135.40     | 18,060.80     | 925.40       | 5.40% 
-  CRLA   | Principal | Actual_Hours | 15,457.30     | 14,521.30     | 936.00       | 6.06% 
-  CRNY   | Associate | Actual_Hours | 39,202.14     | 47,456.40     | 8,254.26     | 21.06%
-  CRNY   | Manager   | Actual_Hours | 45,772.80     | 39,945.70     | 5,827.10     | 12.73%
-  CRNY   | Principal | Actual_Hours | 25,437.10     | 23,009.90     | 2,427.20     | 9.54% 
-  CRSF   | Associate | Actual_Hours | 14,551.65     | 16,367.60     | 1,815.95     | 12.48%
-  CRSF   | Principal | Actual_Hours | 6,961.10      | 5,074.10      | 1,887.00     | 27.11%
-  CRSV   | Associate | Actual_Hours | 5,846.50      | 7,672.80      | 1,826.30     | 31.24%
-  CRSV   | Manager   | Actual_Hours | 15,137.70     | 13,311.40     | 1,826.30     | 12.06%
+  CRDC   | Manager   | Target_Hours | 38,133.93     | 36,622.80     | 1,511.13     | 3.96% 
+  CRDC   | Principal | Target_Hours | 20,934.98     | 22,436.60     | 1,501.62     | 7.17% 
+  CRDC   | Manager   | Target_Rev   | 36,941,960.55 | 35,347,736.00 | 1,594,224.55 | 4.32% 
+  CRDC   | Principal | Target_Rev   | 23,448,749.12 | 25,032,909.00 | 1,584,159.88 | 6.76% 
+  CRDC   | Manager   | Actual_Hours | 39,206.50     | 37,336.40     | 1,870.10     | 4.77% 
+  CRDC   | Principal | Actual_Hours | 21,718.85     | 23,589.00     | 1,870.15     | 8.61% 
   CRSV   | Officer   | Actual_Hours | 3,025.00      | 3,449.70      | 424.70       | 14.04%
-  CRB    | Associate | Standard_Rev | 15,088,865.50 | 18,922,746.00 | 3,833,880.50 | 25.41%
-  CRB    | Manager   | Standard_Rev | 23,999,541.25 | 22,539,306.00 | 1,460,235.25 | 6.08% 
-  CRB    | Principal | Standard_Rev | 22,327,658.50 | 19,954,014.00 | 2,373,644.50 | 10.63%
-  CRCH   | Associate | Standard_Rev | 28,949,686.75 | 33,530,012.00 | 4,580,325.25 | 15.82%
-  CRCH   | Manager   | Standard_Rev | 39,854,388.50 | 36,846,537.00 | 3,007,851.50 | 7.55% 
-  CRCH   | Principal | Standard_Rev | 27,665,071.20 | 25,464,763.00 | 2,200,308.20 | 7.95% 
-  CRDC   | Associate | Standard_Rev | 17,723,159.00 | 19,150,415.00 | 1,427,256.00 | 8.05% 
-  CRDC   | Principal | Standard_Rev | 24,297,982.25 | 23,039,156.00 | 1,258,826.25 | 5.18% 
-  CRLA   | Associate | Standard_Rev | 12,317,586.50 | 13,113,431.00 | 795,844.50   | 6.46% 
-  CRLA   | Principal | Standard_Rev | 17,368,534.00 | 16,381,054.00 | 987,480.00   | 5.69% 
-  CRNY   | Associate | Standard_Rev | 28,656,485.60 | 35,755,184.00 | 7,098,698.40 | 24.77%
-  CRNY   | Manager   | Standard_Rev | 42,617,801.50 | 38,079,800.00 | 4,538,001.50 | 10.65%
-  CRNY   | Principal | Standard_Rev | 28,330,387.50 | 25,769,692.00 | 2,560,695.50 | 9.04% 
-  CRSF   | Associate | Standard_Rev | 10,309,650.75 | 11,871,841.00 | 1,562,190.25 | 15.15%
-  CRSF   | Principal | Standard_Rev | 7,662,062.00  | 5,671,277.00  | 1,990,785.00 | 25.98%
-  CRSV   | Associate | Standard_Rev | 4,287,695.50  | 5,858,314.00  | 1,570,618.50 | 36.63%
-  CRSV   | Manager   | Standard_Rev | 14,246,580.50 | 12,675,963.00 | 1,570,617.50 | 11.02%
+  CRDC   | Manager   | Standard_Rev | 37,769,364.50 | 35,796,409.00 | 1,972,955.50 | 5.22% 
+  CRDC   | Principal | Standard_Rev | 24,297,982.25 | 26,270,938.00 | 1,972,955.75 | 8.12% 
   CRSV   | Officer   | Standard_Rev | 3,876,466.00  | 4,471,046.00  | 594,580.00   | 15.34%
 FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_europe_ytd 
-  UTILIZATION QA — VALUE MISMATCHES
-  Report: November 2026 | Sheet: 2026_Total (Europe YTD) | Run: 2026-12-02
-
-  Office | Title     | Column       | Util Report   | DB            | Diff         | Diff% 
-  -------+-----------+--------------+---------------+---------------+--------------+-------
-  Europe | Associate | Target_Hours | 18,319.78     | 22,861.90     | 4,542.12     | 24.79%
-  Europe | Manager   | Target_Hours | 23,374.09     | 19,730.40     | 3,643.69     | 15.59%
-  Europe | Principal | Target_Hours | 10,920.22     | 10,021.80     | 898.42       | 8.23% 
-  Europe | Associate | Target_Rev   | 12,374,061.91 | 15,988,811.00 | 3,614,749.09 | 29.21%
-  Europe | Manager   | Target_Rev   | 20,313,484.12 | 17,644,239.00 | 2,669,245.12 | 13.14%
-  Europe | Principal | Target_Rev   | 12,261,242.02 | 11,315,739.00 | 945,503.02   | 7.71% 
-  Europe | Associate | Actual_Hours | 13,716.40     | 18,243.00     | 4,526.60     | 33.00%
-  Europe | Manager   | Actual_Hours | 20,905.05     | 17,118.80     | 3,786.25     | 18.11%
-  Europe | Principal | Actual_Hours | 7,531.00      | 6,800.30      | 730.70       | 9.70% 
-  Europe | Associate | Standard_Rev | 9,297,557.17  | 12,898,579.00 | 3,601,021.83 | 38.73%
-  Europe | Manager   | Standard_Rev | 18,069,158.69 | 15,242,719.00 | 2,826,439.69 | 15.64%
-  Europe | Principal | Standard_Rev | 8,405,836.74  | 7,631,255.00  | 774,581.74   | 9.21% 
-FAILED
+[PASS] '2026_Total (Europe YTD)' matches database.
+PASSED
 
 
 ================================== FAILURES ===================================
 ________________________ test_db_comparison_us_monthly ________________________
-tests\TeamworkDB\test_utilization_monthly.py:1160: in test_db_comparison_us_monthly
+tests\TeamworkDB\test_utilization_monthly.py:1175: in test_db_comparison_us_monthly
     run_location_comparison(df_excel, df_db, f"{REPORT_MONTH}_US", tolerance=3.0)
-tests\TeamworkDB\test_utilization_monthly.py:1084: in run_location_comparison
+tests\TeamworkDB\test_utilization_monthly.py:1099: in run_location_comparison
     pytest.fail(f"{len(errors)} error(s) found")
-E   Failed: 4 error(s) found
+E   Failed: 14 error(s) found
 __________________________ test_db_comparison_us_ytd __________________________
-tests\TeamworkDB\test_utilization_monthly.py:1183: in test_db_comparison_us_ytd
+tests\TeamworkDB\test_utilization_monthly.py:1198: in test_db_comparison_us_ytd
     run_location_comparison(df_excel, df_db, f"{REPORT_YEAR}_US (YTD)", tolerance=3.0)
-tests\TeamworkDB\test_utilization_monthly.py:1084: in run_location_comparison
+tests\TeamworkDB\test_utilization_monthly.py:1099: in run_location_comparison
     pytest.fail(f"{len(errors)} error(s) found")
-E   Failed: 70 error(s) found
-________________________ test_db_comparison_europe_ytd ________________________
-tests\TeamworkDB\test_utilization_monthly.py:1196: in test_db_comparison_europe_ytd
-    run_location_comparison(df_excel, df_db, f"{REPORT_YEAR}_Total (Europe YTD)", tolerance=3.0)
-tests\TeamworkDB\test_utilization_monthly.py:1084: in run_location_comparison
-    pytest.fail(f"{len(errors)} error(s) found")
-E   Failed: 12 error(s) found
+E   Failed: 10 error(s) found
 =========================== short test summary info ===========================
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_us_monthly
 FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_us_ytd
-FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_europe_ytd
-================= 3 failed, 1 passed, 65 deselected in 44.70s =================
+================= 2 failed, 2 passed, 65 deselected in 48.09s =================

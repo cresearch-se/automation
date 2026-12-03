@@ -11,36 +11,107 @@ tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthl
 PASSED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[Chicago] 
-[PASS] 'Month - CRCH (Monthly)' matches database.
-PASSED
+  UTILIZATION QA — VALUE MISMATCHES
+  Report: November 2026 | Sheet: Month - CRCH (Monthly) | Run: 2026-12-02
+
+  EmpNo  | Name             | Column       | Util Report | DB        | Diff     | Diff%
+  -------+------------------+--------------+-------------+-----------+----------+------
+  102208 | Konatham, Nikhil | Actual_Hours | 175.30      | 184.60    | 9.30     | 5.31%
+  102208 | Konatham, Nikhil | Standard_Rev | 76,255.50   | 80,301.00 | 4,045.50 | 5.31%
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[DC] 
-[PASS] 'Month - CRDC (Monthly)' matches database.
-PASSED
+  UTILIZATION QA — VALUE MISMATCHES
+  Report: November 2026 | Sheet: Month - CRDC (Monthly) | Run: 2026-12-02
+
+  EmpNo  | Name           | Column       | Util Report | DB         | Diff      | Diff%
+  -------+----------------+--------------+-------------+------------+-----------+------
+  5483   | Cayer, Etienne | Target_Hours | 131.94      | 122.40     | 9.54      | 7.23%
+  5483   | Cayer, Etienne | Target_Rev   | 139,196.70  | 129,132.00 | 10,064.70 | 7.23%
+  101588 | Papich, Sarah  | Actual_Hours | 127.90      | 138.10     | 10.20     | 7.97%
+  101588 | Papich, Sarah  | Standard_Rev | 86,332.50   | 93,218.00  | 6,885.50  | 7.98%
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[LA] 
 [PASS] 'Month - CRLA (Monthly)' matches database.
 PASSED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[NY] 
-[PASS] 'Month - CRNY (Monthly)' matches database.
-PASSED
+  UTILIZATION QA — VALUE MISMATCHES
+  Report: November 2026 | Sheet: Month - CRNY (Monthly) | Run: 2026-12-02
+
+  EmpNo  | Name              | Column       | Util Report | DB        | Diff      | Diff% 
+  -------+-------------------+--------------+-------------+-----------+-----------+-------
+  101371 | Konstan, Benjamin | Actual_Hours | 67.70       | 72.50     | 4.80      | 7.09% 
+  1437   | Altuglu, Vildan   | Actual_Hours | 43.70       | 72.10     | 28.40     | 64.99%
+  101371 | Konstan, Benjamin | Standard_Rev | 41,635.50   | 44,588.00 | 2,952.50  | 7.09% 
+  1437   | Altuglu, Vildan   | Standard_Rev | 54,625.00   | 90,125.00 | 35,500.00 | 64.99%
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[SF] 
 [PASS] 'Month - CRSF (Monthly)' matches database.
 PASSED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[SV] 
-[PASS] 'Month - CRSV (Monthly)' matches database.
-PASSED
+  UTILIZATION QA — VALUE MISMATCHES
+  Report: November 2026 | Sheet: Month - CRSV (Monthly) | Run: 2026-12-02
+
+  EmpNo  | Name                 | Column       | Util Report | DB        | Diff     | Diff%
+  -------+----------------------+--------------+-------------+-----------+----------+------
+  101236 | Yeleswarapu, Mallika | Actual_Hours | 109.70      | 116.10    | 6.40     | 5.83%
+  101236 | Yeleswarapu, Mallika | Standard_Rev | 71,305.00   | 75,465.00 | 4,160.00 | 5.83%
+FAILED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[EU-UK] 
 [PASS] 'Month - CRUK (Monthly)' matches database.
 PASSED
 
 tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[EU-BE] 
-[PASS] 'Month - CRBE (Monthly)' matches database.
-PASSED
+  UTILIZATION QA — VALUE MISMATCHES
+  Report: November 2026 | Sheet: Month - CRBE (Monthly) | Run: 2026-12-02
+
+  EmpNo  | Name            | Column       | Util Report | DB        | Diff     | Diff%
+  -------+-----------------+--------------+-------------+-----------+----------+------
+  101994 | Vignères, Clara | Actual_Hours | 96.20       | 100.70    | 4.50     | 4.68%
+  101994 | Vignères, Clara | Standard_Rev | 46,657.00   | 48,840.00 | 2,183.00 | 4.68%
+FAILED
 
 
-====================== 9 passed, 60 deselected in 16.91s ======================
+================================== FAILURES ===================================
+________________ test_db_comparison_employee_monthly[Chicago] _________________
+tests\TeamworkDB\test_utilization_monthly.py:1228: in test_db_comparison_employee_monthly
+    run_employee_comparison(df_excel, df_db, f"{loc['monthly_sheet']} (Monthly)", tolerance=3.0)
+tests\TeamworkDB\test_utilization_monthly.py:1135: in run_employee_comparison
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 2 error(s) found
+___________________ test_db_comparison_employee_monthly[DC] ___________________
+tests\TeamworkDB\test_utilization_monthly.py:1228: in test_db_comparison_employee_monthly
+    run_employee_comparison(df_excel, df_db, f"{loc['monthly_sheet']} (Monthly)", tolerance=3.0)
+tests\TeamworkDB\test_utilization_monthly.py:1135: in run_employee_comparison
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 4 error(s) found
+___________________ test_db_comparison_employee_monthly[NY] ___________________
+tests\TeamworkDB\test_utilization_monthly.py:1228: in test_db_comparison_employee_monthly
+    run_employee_comparison(df_excel, df_db, f"{loc['monthly_sheet']} (Monthly)", tolerance=3.0)
+tests\TeamworkDB\test_utilization_monthly.py:1135: in run_employee_comparison
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 4 error(s) found
+___________________ test_db_comparison_employee_monthly[SV] ___________________
+tests\TeamworkDB\test_utilization_monthly.py:1228: in test_db_comparison_employee_monthly
+    run_employee_comparison(df_excel, df_db, f"{loc['monthly_sheet']} (Monthly)", tolerance=3.0)
+tests\TeamworkDB\test_utilization_monthly.py:1135: in run_employee_comparison
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 2 error(s) found
+_________________ test_db_comparison_employee_monthly[EU-BE] __________________
+tests\TeamworkDB\test_utilization_monthly.py:1228: in test_db_comparison_employee_monthly
+    run_employee_comparison(df_excel, df_db, f"{loc['monthly_sheet']} (Monthly)", tolerance=3.0)
+tests\TeamworkDB\test_utilization_monthly.py:1135: in run_employee_comparison
+    pytest.fail(f"{len(errors)} error(s) found")
+E   Failed: 2 error(s) found
+=========================== short test summary info ===========================
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[Chicago]
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[DC]
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[NY]
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[SV]
+FAILED tests/TeamworkDB/test_utilization_monthly.py::test_db_comparison_employee_monthly[EU-BE]
+================= 5 failed, 4 passed, 60 deselected in 25.55s =================
